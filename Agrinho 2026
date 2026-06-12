@@ -1,0 +1,394 @@
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); background: transparent; }
+
+  .hero {
+    background: linear-gradient(160deg, #1a5c2a 0%, #2d8c45 40%, #4aad5e 70%, #7ec86a 100%);
+    padding: 3rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 60px;
+    background: var(--color-background-primary);
+    clip-path: ellipse(55% 100% at 50% 100%);
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 6px 16px;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.35);
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 {
+    font-size: 28px;
+    font-weight: 500;
+    color: #fff;
+    line-height: 1.35;
+    max-width: 600px;
+    margin: 0 auto 0.8rem;
+  }
+  .hero-sub {
+    color: rgba(255,255,255,0.85);
+    font-size: 15px;
+    margin-bottom: 1.8rem;
+  }
+  .hero-icons {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    font-size: 32px;
+  }
+  .hero-icons span { filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+
+  .section { padding: 2.5rem 1.5rem; }
+  .section-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 0.4rem;
+    text-align: center;
+  }
+  .section-sub {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+  }
+  .card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+  .card-icon {
+    font-size: 28px;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+  .card h3 {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 0.4rem;
+  }
+  .card p {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    line-height: 1.5;
+  }
+
+  .divider {
+    background: var(--color-background-secondary);
+    padding: 2.5rem 1.5rem;
+  }
+
+  .pillar-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem 0;
+    border-bottom: 0.5px solid var(--color-border-tertiary);
+  }
+  .pillar-row:last-child { border-bottom: none; }
+  .pillar-num {
+    min-width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .num-green { background: #eaf3de; color: #3B6D11; }
+  .num-teal  { background: #e1f5ee; color: #0F6E56; }
+  .num-amber { background: #faeeda; color: #854F0B; }
+  .num-blue  { background: #e6f1fb; color: #185FA5; }
+  .pillar-text h4 { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+  .pillar-text p  { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 1.5rem;
+  }
+  .stat-box {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-md);
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-num { font-size: 22px; font-weight: 500; color: #2d8c45; }
+  .stat-label { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+
+  .quote-block {
+    background: var(--color-background-primary);
+    border-left: 3px solid #2d8c45;
+    border-radius: 0 var(--border-radius-md) var(--border-radius-md) 0;
+    padding: 1.25rem 1.25rem 1.25rem 1.5rem;
+    margin: 0 0 1rem;
+  }
+  .quote-block p { font-size: 15px; color: var(--color-text-primary); line-height: 1.6; font-style: italic; }
+  .quote-block span { font-size: 12px; color: var(--color-text-secondary); margin-top: 0.5rem; display: block; }
+
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 1.5rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 7px; top: 0; bottom: 0;
+    width: 1px;
+    background: var(--color-border-secondary);
+  }
+  .tl-item {
+    position: relative;
+    margin-bottom: 1.5rem;
+  }
+  .tl-dot {
+    position: absolute;
+    left: -1.85rem;
+    top: 4px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: #2d8c45;
+    border: 2px solid var(--color-background-primary);
+    box-shadow: 0 0 0 1px #2d8c45;
+  }
+  .tl-item h4 { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .tl-item .tl-date { font-size: 12px; color: #2d8c45; font-weight: 500; margin-bottom: 2px; }
+  .tl-item p { font-size: 13px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .cta-box {
+    background: linear-gradient(135deg, #1a5c2a, #2d8c45);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem 1.5rem;
+    text-align: center;
+    margin: 0 1.5rem 2.5rem;
+  }
+  .cta-box h3 { font-size: 18px; font-weight: 500; color: #fff; margin-bottom: 0.5rem; }
+  .cta-box p { font-size: 14px; color: rgba(255,255,255,0.85); margin-bottom: 1.25rem; }
+  .cta-btn {
+    display: inline-block;
+    background: #fff;
+    color: #1a5c2a;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 24px;
+    border-radius: var(--border-radius-md);
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+  }
+  .cta-btn:hover { opacity: 0.92; }
+
+  .footer-bar {
+    background: var(--color-background-secondary);
+    border-top: 0.5px solid var(--color-border-tertiary);
+    padding: 1.25rem 1.5rem;
+    text-align: center;
+    font-size: 12px;
+    color: var(--color-text-secondary);
+  }
+</style>
+
+<h2 class="sr-only">Site Agrinho 2026 — Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente</h2>
+
+<div class="hero">
+  <div class="hero-badge">Paraná · Agrinho 2026</div>
+  <h1>Agro forte, futuro sustentável</h1>
+  <p class="hero-sub">Equilíbrio entre produção e meio ambiente</p>
+  <div class="hero-icons">
+    <span>🌱</span>
+    <span>🌾</span>
+    <span>♻️</span>
+    <span>🌍</span>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Sobre o programa</p>
+  <p class="section-sub">Conectando estudantes, campo e sustentabilidade</p>
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-icon">📚</span>
+      <h3>Educação</h3>
+      <p>Aprendizado prático conectado ao agronegócio e ao meio ambiente</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌿</span>
+      <h3>Sustentabilidade</h3>
+      <p>Equilíbrio entre produção agrícola e preservação ambiental</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🤝</span>
+      <h3>Comunidade</h3>
+      <p>Aproximação entre campo e cidade, escola e sociedade</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🏆</span>
+      <h3>Concurso</h3>
+      <p>Redação, robótica, pesquisa e muito mais para os estudantes</p>
+    </div>
+  </div>
+
+  <div class="stat-row">
+    <div class="stat-box">
+      <div class="stat-num">PR</div>
+      <div class="stat-label">Programa estadual</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">2026</div>
+      <div class="stat-label">Edição atual</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">Nov</div>
+      <div class="stat-label">Premiação em Curitiba</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider">
+  <p class="section-title">Pilares do tema</p>
+  <p class="section-sub">O que norteia o Agrinho 2026</p>
+
+  <div class="pillar-row">
+    <div class="pillar-num num-green">1</div>
+    <div class="pillar-text">
+      <h4>Produção sustentável</h4>
+      <p>Entender como o agronegócio pode crescer sem destruir os recursos naturais que alimentam o planeta.</p>
+    </div>
+  </div>
+  <div class="pillar-row">
+    <div class="pillar-num num-teal">2</div>
+    <div class="pillar-text">
+      <h4>Preservação ambiental</h4>
+      <p>Conservação do solo, da água e da biodiversidade como base para o campo do futuro.</p>
+    </div>
+  </div>
+  <div class="pillar-row">
+    <div class="pillar-num num-amber">3</div>
+    <div class="pillar-text">
+      <h4>Inovação e tecnologia</h4>
+      <p>Uso de ciência, robótica e novas práticas para um agro mais eficiente e menos poluente.</p>
+    </div>
+  </div>
+  <div class="pillar-row">
+    <div class="pillar-num num-blue">4</div>
+    <div class="pillar-text">
+      <h4>Cidadania e protagonismo</h4>
+      <p>Estudantes como agentes de mudança, capazes de propor soluções reais para o campo.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">O que dizem os organizadores</p>
+  <p class="section-sub">Vozes do programa</p>
+
+  <div class="quote-block">
+    <p>"O Agrinho é uma chance de ouro para os nossos estudantes aplicarem o que aprendem em sala em situações do dia a dia."</p>
+    <span>— Roni Miranda, Secretário da Educação do Paraná</span>
+  </div>
+  <div class="quote-block">
+    <p>"O concurso ajuda a trazer inovação, tecnologia e conhecimento científico para dentro de sala de aula, e nossos estudantes criam soluções inovadoras e sustentáveis para problemas reais do campo."</p>
+    <span>— Secretaria de Estado da Educação (SEED-PR)</span>
+  </div>
+</div>
+
+<div class="divider">
+  <p class="section-title">Calendário 2026</p>
+  <p class="section-sub">Fique por dentro das datas</p>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Março – Maio 2026</div>
+      <h4>Inscrições abertas</h4>
+      <p>Escolas públicas e privadas realizam pré-inscrições nas categorias disponíveis.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Maio – 30 Jun 2026</div>
+      <h4>Redação Agrinho</h4>
+      <p>Produção e submissão das redações pela plataforma Redação Paraná.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">27 Jul – 6 Ago 2026</div>
+      <h4>Inscrições — Robótica</h4>
+      <p>Prazo final para inscrição dos projetos de robótica pelo NRE.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">17 – 28 Ago 2026</div>
+      <h4>Avaliação final — Robótica</h4>
+      <p>Apresentações online para a banca avaliadora da SEED-PR e Senar-PR.</p>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-date">Novembro 2026</div>
+      <h4>Premiação em Curitiba</h4>
+      <p>Cerimônia de premiação com estudantes e professores das melhores produções do estado.</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Categorias do concurso</p>
+  <p class="section-sub">Diferentes formas de participar</p>
+  <div class="cards-grid">
+    <div class="card">
+      <span class="card-icon">✍️</span>
+      <h3>Redação</h3>
+      <p>Ensino Fundamental II e Médio. Produção textual com reflexão crítica sobre o tema.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🤖</span>
+      <h3>Robótica</h3>
+      <p>Projetos com protótipos aplicando tecnologia à realidade do campo.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔬</span>
+      <h3>Pesquisa</h3>
+      <p>Relatório científico exclusivo para colégios agrícolas estaduais.</p>
+    </div>
+    <div class="card">
+      <span class="card-icon">🧑‍🏫</span>
+      <h3>Pedagogo</h3>
+      <p>Relatório do envolvimento pedagógico nas atividades desenvolvidas nas escolas.</p>
+    </div>
+  </div>
+</div>
+
+<div class="cta-box">
+  <h3>Participe do Agrinho 2026!</h3>
+  <p>Professores, alunos e escolas — juntos por um agro mais sustentável e um futuro melhor para o Paraná.</p>
+  <button class="cta-btn" onclick="sendPrompt('Como posso me inscrever no Agrinho 2026?')">Saiba como participar ↗</button>
+</div>
+
+<div class="footer-bar">
+  Agrinho 2026 · Sistema Faep/Senar-PR · Secretaria de Estado da Educação do Paraná<br>
+  "Agro forte, futuro sustentável: equilíbrio entre produção e meio ambiente"
+</div>
